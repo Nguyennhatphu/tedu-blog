@@ -1,1 +1,6 @@
-<Solution />
+<Solution>
+  <Project Path="src/TeduBlog.Api/TeduBlog.Api.csproj" />
+  <Project Path="src/TeduBlog.Core/TeduBlog.Core.csproj" />
+  <Project Path="src/TeduBlog.Data/TeduBlog.Data.csproj" />
+  <Project Path="src/TeduBlog.WebApp/TeduBlog.WebApp.csproj" Id="9941c317-3e12-4ab4-84bd-6e42fa41f571" />
+</Solution>
