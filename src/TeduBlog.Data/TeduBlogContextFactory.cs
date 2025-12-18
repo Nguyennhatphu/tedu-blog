@@ -9,8 +9,10 @@ using System.Threading.Tasks;
 
 namespace TeduBlog.Data
 {
+    // Created Migration (Để Build Data lên SQL)
     public class TeduBlogContextFactory : IDesignTimeDbContextFactory<TeduBlogContext>
     {
+        // Created DbConText
         public TeduBlogContext CreateDbContext(string[] args)
         {
             var configuration = new ConfigurationBuilder()
