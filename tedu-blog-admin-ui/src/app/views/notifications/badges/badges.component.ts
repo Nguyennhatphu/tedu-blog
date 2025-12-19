@@ -1,20 +1,12 @@
 import { Component } from '@angular/core';
-import {
-  BadgeComponent,
-  BorderDirective,
-  ButtonDirective,
-  CardBodyComponent,
-  CardComponent,
-  CardHeaderComponent,
-  ColComponent,
-  RowComponent
-} from '@coreui/angular';
-import { DocsComponentsComponent, DocsExampleComponent } from '@docs-components/public-api';
 
 @Component({
   selector: 'app-badges',
   templateUrl: './badges.component.html',
-  styleUrls: ['./badges.component.scss'],
-  imports: [RowComponent, ColComponent, CardComponent, CardHeaderComponent, CardBodyComponent, DocsExampleComponent, BadgeComponent, ButtonDirective, BorderDirective, DocsComponentsComponent]
+  styleUrls: ['./badges.component.scss']
 })
-export class BadgesComponent {}
+export class BadgesComponent {
+
+  constructor() { }
+
+}

@@ -1,34 +1,12 @@
-import { Component, inject } from '@angular/core';
-import { ReactiveFormsModule, UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
-import { RouterLink } from '@angular/router';
-import {
-  ButtonDirective,
-  ButtonGroupComponent,
-  ButtonToolbarComponent,
-  CardBodyComponent,
-  CardComponent,
-  CardHeaderComponent,
-  ColComponent,
-  DropdownComponent,
-  DropdownDividerDirective,
-  DropdownItemDirective,
-  DropdownMenuDirective,
-  DropdownToggleDirective,
-  FormCheckLabelDirective,
-  FormControlDirective,
-  InputGroupComponent,
-  InputGroupTextDirective,
-  RowComponent
-} from '@coreui/angular';
-import { DocsComponentsComponent, DocsExampleComponent } from '@docs-components/public-api';
+import { Component } from '@angular/core';
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 
 @Component({
   selector: 'app-button-groups',
   templateUrl: './button-groups.component.html',
-  imports: [RowComponent, ColComponent, CardComponent, CardHeaderComponent, CardBodyComponent, DocsExampleComponent, ButtonGroupComponent, ButtonDirective, RouterLink, ReactiveFormsModule, FormCheckLabelDirective, ButtonToolbarComponent, InputGroupComponent, InputGroupTextDirective, FormControlDirective, DropdownComponent, DropdownToggleDirective, DropdownMenuDirective, DropdownItemDirective, DropdownDividerDirective, DocsComponentsComponent]
+  styleUrls: ['./button-groups.component.scss']
 })
 export class ButtonGroupsComponent {
-  private formBuilder = inject(UntypedFormBuilder);
 
   formCheck1 = this.formBuilder.group({
     checkbox1: false,
@@ -38,6 +16,10 @@ export class ButtonGroupsComponent {
   formRadio1 = new UntypedFormGroup({
     radio1: new UntypedFormControl('Radio1')
   });
+
+  constructor(
+    private formBuilder: UntypedFormBuilder
+  ) { }
 
   setCheckBoxValue(controlName: string) {
     const prevValue = this.formCheck1.get(controlName)?.value;

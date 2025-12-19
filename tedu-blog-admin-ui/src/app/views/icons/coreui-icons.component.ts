@@ -1,35 +1,20 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
-import { IconDirective, IconSetService } from '@coreui/icons-angular';
+import { IconSetService } from '@coreui/icons-angular';
 import { brandSet, flagSet, freeSet } from '@coreui/icons';
-import { CardBodyComponent, CardComponent, CardHeaderComponent, ColComponent, RowComponent } from '@coreui/angular';
-import { DocsIconsComponent, DocsLinkComponent } from '@docs-components/public-api';
 
 @Component({
   templateUrl: 'coreui-icons.component.html',
   providers: [IconSetService],
-  imports: [
-    CardComponent,
-    CardHeaderComponent,
-    CardBodyComponent,
-    ColComponent,
-    DocsIconsComponent,
-    DocsLinkComponent,
-    IconDirective,
-    RowComponent,
-  ]
 })
 export class CoreUIIconsComponent implements OnInit {
-  private route = inject(ActivatedRoute);
-  iconSet = inject(IconSetService);
-
   public title = 'CoreUI Icons';
   public icons!: [string, string[]][];
 
-  constructor() {
-    const iconSet = this.iconSet;
-
+  constructor(
+    private route: ActivatedRoute, public iconSet: IconSetService
+  ) {
     iconSet.icons = { ...freeSet, ...brandSet, ...flagSet };
   }
 

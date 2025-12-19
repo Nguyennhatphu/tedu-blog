@@ -1,28 +1,18 @@
-import { AfterContentInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, input } from '@angular/core';
-import { ChartjsComponent } from '@coreui/angular-chartjs';
-import { IconDirective } from '@coreui/icons-angular';
-import { ColComponent, RowComponent, WidgetStatDComponent } from '@coreui/angular';
-import { ChartData } from 'chart.js';
-
-type BrandData = {
-  icon: string
-  values: any[]
-  capBg?: any
-  color?: string
-  labels?: string[]
-  data: ChartData
-}
+import { AfterContentInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-widgets-brand',
   templateUrl: './widgets-brand.component.html',
-  changeDetection: ChangeDetectionStrategy.Default,
-  imports: [RowComponent, ColComponent, WidgetStatDComponent, IconDirective, ChartjsComponent]
+  styleUrls: ['./widgets-brand.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Default
 })
 export class WidgetsBrandComponent implements AfterContentInit {
-  private changeDetectorRef = inject(ChangeDetectorRef);
 
-  readonly withCharts = input<boolean>();
+  constructor(
+    private changeDetectorRef: ChangeDetectorRef
+  ) {}
+
+  @Input() withCharts?: boolean;
   // @ts-ignore
   chartOptions = {
     elements: {
@@ -62,7 +52,7 @@ export class WidgetsBrandComponent implements AfterContentInit {
     pointHoverBackgroundColor: '#fff',
     pointBackgroundColor: 'rgba(255,255,255,.55)'
   };
-  brandData: BrandData[] = [
+  brandData = [
     {
       icon: 'cibFacebook',
       values: [{ title: 'friends', value: '89K' }, { title: 'feeds', value: '459' }],
@@ -94,7 +84,7 @@ export class WidgetsBrandComponent implements AfterContentInit {
     {
       icon: 'cilCalendar',
       values: [{ title: 'events', value: '12+' }, { title: 'meetings', value: '4' }],
-      capBg: { '--cui-card-cap-bg': 'var(--cui-warning)' },
+      color: 'warning',
       data: {
         labels: [...this.labels],
         datasets: [{ ...this.datasets, data: [35, 23, 56, 22, 97, 23, 64], label: 'Events', ...this.colors }]

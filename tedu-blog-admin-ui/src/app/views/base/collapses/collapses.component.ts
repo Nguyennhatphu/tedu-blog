@@ -1,15 +1,15 @@
 import { Component } from '@angular/core';
-import { ButtonDirective, CardBodyComponent, CardComponent, CardHeaderComponent, ColComponent, CollapseDirective, RowComponent } from '@coreui/angular';
-import { DocsComponentsComponent, DocsExampleComponent } from '@docs-components/public-api';
 
 @Component({
   selector: 'app-collapses',
   templateUrl: './collapses.component.html',
-  imports: [RowComponent, ColComponent, CardComponent, CardHeaderComponent, CardBodyComponent, DocsExampleComponent, ButtonDirective, CollapseDirective, DocsComponentsComponent]
+  styleUrls: ['./collapses.component.scss']
 })
 export class CollapsesComponent {
 
   collapses = [false, false, false, false];
+
+  constructor() { }
 
   toggleCollapse(id: number): void {
     // @ts-ignore

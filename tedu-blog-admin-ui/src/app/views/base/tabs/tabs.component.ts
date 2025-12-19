@@ -1,50 +1,18 @@
-import { Component, signal } from '@angular/core';
-import {
-  CardBodyComponent,
-  CardComponent,
-  CardHeaderComponent,
-  ColComponent,
-  RoundedDirective,
-  RowComponent,
-  TabDirective,
-  TabPanelComponent,
-  TabsComponent,
-  TabsContentComponent,
-  TabsListComponent
-} from '@coreui/angular';
-import { IconDirective } from '@coreui/icons-angular';
-import { DocsComponentsComponent } from '@docs-components/docs-components/docs-components.component';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-tabs',
   templateUrl: './tabs.component.html',
-  imports: [
-    CardBodyComponent,
-    CardComponent,
-    CardHeaderComponent,
-    ColComponent,
-    RoundedDirective,
-    RowComponent,
-    TabDirective,
-    TabPanelComponent,
-    TabsComponent,
-    TabsContentComponent,
-    TabsListComponent,
-    IconDirective,
-    DocsComponentsComponent
-  ]
+  styleUrls: ['./tabs.component.scss']
 })
-export class AppTabsComponent {
+export class TabsComponent {
 
   public panes = [
-    { name: 'Home 01', id: 'tab-01', icon: 'cilHome' },
-    { name: 'Profile 02', id: 'tab-02', icon: 'cilUser' },
-    { name: 'Contact 03', id: 'tab-03', icon: 'cilCode' }
+    { name: 'Home 01', id: 'tab-01' },
+    { name: 'Profile 02', id: 'tab-02' },
+    { name: 'Contact 03', id: 'tab-03' }
   ];
 
-  readonly activeItem = signal(0);
+  constructor() { }
 
-  handleActiveItemChange(value: string | number | undefined) {
-    this.activeItem.set(<number>value);
-  }
 }

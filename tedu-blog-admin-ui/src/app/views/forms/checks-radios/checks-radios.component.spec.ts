@@ -1,10 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
-import { provideRouter } from '@angular/router';
+import { RouterTestingModule } from '@angular/router/testing';
 
 import { ButtonGroupModule, ButtonModule, CardModule, FormModule, GridModule } from '@coreui/angular';
 import { IconSetService } from '@coreui/icons-angular';
 import { iconSubset } from '../../../icons/icon-subset';
+import { DocsComponentsModule } from '../../../../components';
 import { ChecksRadiosComponent } from './checks-radios.component';
 
 describe('ChecksRadiosComponent', () => {
@@ -14,8 +15,9 @@ describe('ChecksRadiosComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CardModule, GridModule, ButtonModule, FormModule, ReactiveFormsModule, ButtonGroupModule, ChecksRadiosComponent],
-      providers: [IconSetService, provideRouter([])]
+      declarations: [ChecksRadiosComponent],
+      imports: [CardModule, GridModule, ButtonModule, FormModule, ReactiveFormsModule, DocsComponentsModule, RouterTestingModule, ButtonGroupModule],
+      providers: [IconSetService]
     })
       .compileComponents();
   });

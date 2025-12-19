@@ -1,18 +1,17 @@
-import { AfterContentInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
+import { AfterContentInit, ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
 import { getStyle } from '@coreui/utils';
-import { ChartjsComponent } from '@coreui/angular-chartjs';
-import { ColComponent, RowComponent, WidgetStatEComponent } from '@coreui/angular';
 
 @Component({
   selector: 'app-widgets-e',
   templateUrl: './widgets-e.component.html',
-  changeDetection: ChangeDetectionStrategy.Default,
-  imports: [RowComponent, ColComponent, WidgetStatEComponent, ChartjsComponent]
+  styleUrls: ['./widgets-e.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Default
 })
 export class WidgetsEComponent implements AfterContentInit {
-  private changeDetectorRef = inject(ChangeDetectorRef);
 
-  constructor() {
+  constructor(
+    private changeDetectorRef: ChangeDetectorRef
+  ) {
     this.prepareLabels();
     this.prepareDatasets();
     this.prepareData();
@@ -110,7 +109,7 @@ export class WidgetsEComponent implements AfterContentInit {
     const params = [
       { backgroundColor: 'danger' },
       { backgroundColor: 'primary' },
-      { backgroundColor: 'secondary' },
+      { backgroundColor: 'dark' },
       { borderColor: 'danger', borderWidth: 2 },
       { borderColor: 'success', borderWidth: 2 },
       { borderColor: 'info', borderWidth: 2 }

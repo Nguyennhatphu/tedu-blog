@@ -1,10 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { provideRouter } from '@angular/router';
+import { RouterTestingModule } from '@angular/router/testing';
 
 import { AccordionModule, CardModule, GridModule } from '@coreui/angular';
 import { IconSetService } from '@coreui/icons-angular';
 import { iconSubset } from '../../../icons/icon-subset';
+import { DocsComponentsModule } from '../../../../components';
 import { AccordionsComponent } from './accordions.component';
 
 describe('AccordionsComponent', () => {
@@ -14,7 +15,9 @@ describe('AccordionsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AccordionModule, NoopAnimationsModule, CardModule, GridModule, AccordionsComponent], providers: [IconSetService, provideRouter([])]
+      declarations: [AccordionsComponent],
+      imports: [AccordionModule, NoopAnimationsModule, CardModule, GridModule, DocsComponentsModule, RouterTestingModule],
+      providers: [IconSetService]
     })
       .compileComponents();
   });

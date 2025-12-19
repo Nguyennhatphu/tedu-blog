@@ -1,10 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { RouterTestingModule } from '@angular/router/testing';
 
 import { CardModule, DropdownModule, GridModule, NavModule } from '@coreui/angular';
 import { IconSetService } from '@coreui/icons-angular';
 import { iconSubset } from '../../../icons/icon-subset';
 import { NavsComponent } from './navs.component';
+import { DocsComponentsModule } from '../../../../components';
 
 describe('NavsComponent', () => {
   let component: NavsComponent;
@@ -13,7 +14,9 @@ describe('NavsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [GridModule, CardModule, NavModule, DropdownModule, NavsComponent], providers: [IconSetService, provideRouter([])]
+      declarations: [NavsComponent],
+      imports: [GridModule, CardModule, RouterTestingModule, NavModule, DropdownModule, DocsComponentsModule],
+      providers: [IconSetService]
     })
       .compileComponents();
   });

@@ -1,26 +1,6 @@
-import { Component, DestroyRef, DOCUMENT, effect, inject, OnInit, Renderer2, signal, WritableSignal } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { ChartOptions } from 'chart.js';
-import {
-  AvatarComponent,
-  ButtonDirective,
-  ButtonGroupComponent,
-  CardBodyComponent,
-  CardComponent,
-  CardFooterComponent,
-  CardHeaderComponent,
-  ColComponent,
-  FormCheckLabelDirective,
-  GutterDirective,
-  ProgressComponent,
-  RowComponent,
-  TableDirective
-} from '@coreui/angular';
-import { ChartjsComponent } from '@coreui/angular-chartjs';
-import { IconDirective } from '@coreui/icons-angular';
+import { Component, OnInit } from '@angular/core';
+import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 
-import { WidgetsBrandComponent } from '../widgets/widgets-brand/widgets-brand.component';
-import { WidgetsDropdownComponent } from '../widgets/widgets-dropdown/widgets-dropdown.component';
 import { DashboardChartsData, IChartProps } from './dashboard-charts-data';
 
 interface IUser {
@@ -39,15 +19,11 @@ interface IUser {
 
 @Component({
   templateUrl: 'dashboard.component.html',
-  styleUrls: ['dashboard.component.scss'],
-  imports: [WidgetsDropdownComponent, CardComponent, CardBodyComponent, RowComponent, ColComponent, ButtonDirective, IconDirective, ReactiveFormsModule, ButtonGroupComponent, FormCheckLabelDirective, ChartjsComponent, CardFooterComponent, GutterDirective, ProgressComponent, WidgetsBrandComponent, CardHeaderComponent, TableDirective, AvatarComponent]
+  styleUrls: ['dashboard.component.scss']
 })
 export class DashboardComponent implements OnInit {
-
-  readonly #destroyRef: DestroyRef = inject(DestroyRef);
-  readonly #document: Document = inject(DOCUMENT);
-  readonly #renderer: Renderer2 = inject(Renderer2);
-  readonly #chartsData: DashboardChartsData = inject(DashboardChartsData);
+  constructor(private chartsData: DashboardChartsData) {
+  }
 
   public users: IUser[] = [
     {
@@ -59,7 +35,7 @@ export class DashboardComponent implements OnInit {
       period: 'Jun 11, 2021 - Jul 10, 2021',
       payment: 'Mastercard',
       activity: '10 sec ago',
-      avatar: './assets/images/avatars/1.jpg',
+      avatar: './assets/img/avatars/1.jpg',
       status: 'success',
       color: 'success'
     },
@@ -72,7 +48,7 @@ export class DashboardComponent implements OnInit {
       period: 'Jun 11, 2021 - Jul 10, 2021',
       payment: 'Visa',
       activity: '5 minutes ago',
-      avatar: './assets/images/avatars/2.jpg',
+      avatar: './assets/img/avatars/2.jpg',
       status: 'danger',
       color: 'info'
     },
@@ -85,7 +61,7 @@ export class DashboardComponent implements OnInit {
       period: 'Jun 11, 2021 - Jul 10, 2021',
       payment: 'Stripe',
       activity: '1 hour ago',
-      avatar: './assets/images/avatars/3.jpg',
+      avatar: './assets/img/avatars/3.jpg',
       status: 'warning',
       color: 'warning'
     },
@@ -98,7 +74,7 @@ export class DashboardComponent implements OnInit {
       period: 'Jun 11, 2021 - Jul 10, 2021',
       payment: 'Paypal',
       activity: 'Last month',
-      avatar: './assets/images/avatars/4.jpg',
+      avatar: './assets/img/avatars/4.jpg',
       status: 'secondary',
       color: 'danger'
     },
@@ -111,7 +87,7 @@ export class DashboardComponent implements OnInit {
       period: 'Jun 11, 2021 - Jul 10, 2021',
       payment: 'ApplePay',
       activity: 'Last week',
-      avatar: './assets/images/avatars/5.jpg',
+      avatar: './assets/img/avatars/5.jpg',
       status: 'success',
       color: 'primary'
     },
@@ -124,64 +100,28 @@ export class DashboardComponent implements OnInit {
       period: 'Jun 11, 2021 - Jul 10, 2021',
       payment: 'Amex',
       activity: 'Yesterday',
-      avatar: './assets/images/avatars/6.jpg',
+      avatar: './assets/img/avatars/6.jpg',
       status: 'info',
       color: 'dark'
     }
   ];
-
-  public mainChart: IChartProps = { type: 'line' };
-  public mainChartRef: WritableSignal<any> = signal(undefined);
-  #mainChartRefEffect = effect(() => {
-    if (this.mainChartRef()) {
-      this.setChartStyles();
-    }
-  });
+  public mainChart: IChartProps = {};
   public chart: Array<IChartProps> = [];
-  public trafficRadioGroup = new FormGroup({
-    trafficRadio: new FormControl('Month')
+  public trafficRadioGroup = new UntypedFormGroup({
+    trafficRadio: new UntypedFormControl('Month')
   });
 
   ngOnInit(): void {
     this.initCharts();
-    this.updateChartOnColorModeChange();
   }
 
   initCharts(): void {
-    this.mainChartRef()?.stop();
-    this.mainChart = this.#chartsData.mainChart;
+    this.mainChart = this.chartsData.mainChart;
   }
 
   setTrafficPeriod(value: string): void {
     this.trafficRadioGroup.setValue({ trafficRadio: value });
-    this.#chartsData.initMainChart(value);
+    this.chartsData.initMainChart(value);
     this.initCharts();
-  }
-
-  handleChartRef($chartRef: any) {
-    if ($chartRef) {
-      this.mainChartRef.set($chartRef);
-    }
-  }
-
-  updateChartOnColorModeChange() {
-    const unListen = this.#renderer.listen(this.#document.documentElement, 'ColorSchemeChange', () => {
-      this.setChartStyles();
-    });
-
-    this.#destroyRef.onDestroy(() => {
-      unListen();
-    });
-  }
-
-  setChartStyles() {
-    if (this.mainChartRef()) {
-      setTimeout(() => {
-        const options: ChartOptions = { ...this.mainChart.options };
-        const scales = this.#chartsData.getScales();
-        this.mainChartRef().options.scales = { ...options.scales, ...scales };
-        this.mainChartRef().update();
-      });
-    }
   }
 }

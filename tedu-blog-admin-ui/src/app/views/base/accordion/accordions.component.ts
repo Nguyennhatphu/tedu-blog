@@ -1,31 +1,20 @@
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
-import {
-  AccordionButtonDirective,
-  AccordionComponent,
-  AccordionItemComponent,
-  BgColorDirective,
-  CardBodyComponent,
-  CardComponent,
-  CardHeaderComponent,
-  ColComponent,
-  RowComponent,
-  TemplateIdDirective
-} from '@coreui/angular';
-import { DocsComponentsComponent, DocsExampleComponent } from '@docs-components/public-api';
 
 @Component({
   selector: 'app-accordions',
   templateUrl: './accordions.component.html',
-  styleUrls: ['./accordions.component.scss'],
-  imports: [RowComponent, ColComponent, CardComponent, CardHeaderComponent, CardBodyComponent, DocsExampleComponent, AccordionComponent, AccordionItemComponent, TemplateIdDirective, AccordionButtonDirective, BgColorDirective, DocsComponentsComponent]
+  styleUrls: ['./accordions.component.scss']
 })
 export class AccordionsComponent {
-  private sanitizer = inject(DomSanitizer);
 
   items = [1, 2, 3, 4];
 
-  getAccordionBodyText(value: string | number) {
+  constructor(
+    private sanitizer: DomSanitizer
+  ) { }
+
+  getAccordionBodyText(value: string) {
     const textSample = `
       <strong>This is the <mark>#${value}</mark> item accordion body.</strong> It is hidden by
       default, until the collapse plugin adds the appropriate classes that we use to

@@ -1,12 +1,14 @@
 <c-row ngPreserveWhitespaces>
   <c-col xs="12">
-    <app-docs-components href="forms/range" title="Range" />
+    <app-docs-callout href="forms/range" name="Range"></app-docs-callout>
+  </c-col>
+  <c-col xs="12">
     <c-card class="mb-4">
       <c-card-header>
         <strong>Angular Range</strong> <small></small>
       </c-card-header>
       <c-card-body>
-        <p class="text-body-secondary small">
+        <p class="text-medium-emphasis small">
           Create custom <code>&lt;input type=&#34;range&#34;&gt;</code> controls
           with <code>&lt;input cFormControl type="range"&gt;</code>.
         </p>
@@ -23,7 +25,7 @@
         <strong>Angular Range</strong> <small>Disabled</small>
       </c-card-header>
       <c-card-body>
-        <p class="text-body-secondary small">
+        <p class="text-medium-emphasis small">
           Add the <code>disabled</code> boolean attribute on an input to give it
           a grayed out appearance and remove pointer events.
         </p>
@@ -40,7 +42,7 @@
         <strong>Angular Range</strong> <small>Min and max</small>
       </c-card-header>
       <c-card-body>
-        <p class="text-body-secondary small">
+        <p class="text-medium-emphasis small">
           Range inputs have implicit values for <code>min-0</code> and
           <code>max-100</code>, respectively.
           You may specify new values for those using the <code>min</code> and
@@ -66,7 +68,7 @@
         <strong>Angular Range</strong> <small>Steps</small>
       </c-card-header>
       <c-card-body>
-        <p class="text-body-secondary small">
+        <p class="text-medium-emphasis small">
           By default, range inputs &#34;snap&#34; to integer values. To change
           this, you can specify a <code>step</code> value. In the example below,
           we double the number of steps by using

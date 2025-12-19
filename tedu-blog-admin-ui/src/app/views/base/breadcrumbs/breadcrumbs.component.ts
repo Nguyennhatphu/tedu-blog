@@ -1,41 +1,29 @@
-import { Component, OnInit, signal } from '@angular/core';
-
-import {
-  BreadcrumbComponent,
-  BreadcrumbItemComponent,
-  BreadcrumbRouterComponent,
-  CardBodyComponent,
-  CardComponent,
-  CardHeaderComponent,
-  ColComponent,
-  RowComponent
-} from '@coreui/angular';
-import { DocsComponentsComponent, DocsExampleComponent } from '@docs-components/public-api';
+import { Component, OnInit } from '@angular/core';
 
 @Component({
   templateUrl: './breadcrumbs.component.html',
-  imports: [RowComponent, ColComponent, CardComponent, CardHeaderComponent, CardBodyComponent, DocsExampleComponent, BreadcrumbComponent, BreadcrumbItemComponent, BreadcrumbRouterComponent, DocsComponentsComponent]
+  styleUrls: ['./breadcrumbs.component.scss']
 })
 export class BreadcrumbsComponent implements OnInit {
-  public breadcrumbItems = signal<any>([]);
+  public items = <any>[];
 
   constructor() {}
 
   ngOnInit(): void {
-    this.breadcrumbItems.set([
+    this.items = [
       { label: 'Home', url: '/', attributes: { title: 'Home' } },
       { label: 'Library', url: '/' },
       { label: 'Data', url: '/dashboard/' },
       { label: 'CoreUI', url: '/' }
-    ]);
+    ];
 
     setTimeout(() => {
-      this.breadcrumbItems.set([
+      this.items = [
         { label: 'CoreUI', url: '/' },
         { label: 'Data', url: '/dashboard/' },
         { label: 'Library', url: '/' },
         { label: 'Home', url: '/', attributes: { title: 'Home' } }
-      ]);
+      ];
     }, 5000);
   }
 }
